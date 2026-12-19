@@ -100,6 +100,7 @@ fun DashBoard(
                 BalanceCard(uiState)
             }
 
+
         }
 
     }

@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.lifetrack.ui.screen.dashboard.DashboardUiState
+import com.example.lifetrack.ui.theme.CardColor
 import com.example.lifetrack.ui.theme.ExpenseRed
 import com.example.lifetrack.ui.theme.PrimaryGreen
 import com.example.lifetrack.ui.theme.PrimaryText
@@ -135,6 +136,50 @@ fun BalanceCard(state: DashboardUiState){
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun OverviewCard(
+    title: String,
+    amount: String,
+    subtitle: String,
+    modifier: Modifier = Modifier,
+    icon: androidx.compose.ui.graphics.vector.ImageVector
+){
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = CardColor)
+    ){
+        Column(modifier = Modifier.padding(16.dp)){
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = PrimaryGreen
+            )
+
+            Spacer(Modifier.height(10.dp))
+
+            Text(
+                title,
+                color = SecondaryText,
+                fontSize = 12.sp
+            )
+
+            Text(
+                amount,
+                color = PrimaryText,
+                fontWeight  = FontWeight.Bold,
+                fontSize = 17.sp
+            )
+
+            Text(
+                subtitle,
+                color = SecondaryText,
+                fontSize = 10.sp
+            )
         }
     }
 }
