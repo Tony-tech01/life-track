@@ -23,9 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.example.lifetrack.ui.components.BalanceCard
 import com.example.lifetrack.ui.components.OverviewCard
-import com.example.lifetrack.ui.components.SectionHeader
 import com.example.lifetrack.ui.components.TransactionItem
 import com.example.lifetrack.ui.components.money
 import com.example.lifetrack.ui.theme.Background
@@ -36,21 +36,10 @@ import com.example.lifetrack.ui.theme.SecondaryText
 @Composable
 fun DashBoard(
     uiState: DashboardUiState = DashboardUiState(),
-    onAddClick: () -> Unit = {},
-    onTransactionsClick: () -> Unit ={},
-    onGoalsClick: () -> Unit ={},
-    onProfileClick: () -> Unit ={}
+    navController: NavController
 ){
     Scaffold(
         containerColor = Background,
-        bottomBar ={
-            DashboardBottomBar(
-                onAddClick = onAddClick,
-                onTransactionsClick = onTransactionsClick,
-                onGoalsClick = onGoalsClick,
-                onProfileClick = onProfileClick
-            )
-       }
     ) {padding ->
         LazyColumn(
             modifier = Modifier
@@ -131,13 +120,13 @@ fun DashBoard(
                 }
             }
 
-            item {
-                SectionHeader(
-                    "Recent Transactions",
-                    action = "View all",
-                    onClick = onTransactionsClick
-                )
-            }
+//            item {
+//                SectionHeader(
+//                    "Recent Transactions",
+//                    action = "View all",
+//                    onClick = onTransactionsClick
+//                )
+//            }
 
             items(uiState.transactions, key = {it.id}){transaction ->
                 TransactionItem(transaction)

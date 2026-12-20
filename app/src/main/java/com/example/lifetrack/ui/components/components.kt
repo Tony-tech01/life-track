@@ -41,6 +41,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import com.example.lifetrack.data.BottomNavItem
+import com.example.lifetrack.ui.screen.dashboard.DashBoard
 import com.example.lifetrack.ui.screen.dashboard.DashboardUiState
 import com.example.lifetrack.ui.screen.dashboard.Transaction
 import com.example.lifetrack.ui.theme.CardColor
@@ -164,8 +169,8 @@ fun OverviewCard(
         colors = CardDefaults.cardColors(containerColor = CardColor))
     {
         Row(modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            .fillMaxWidth()
+            .padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(20.dp)
         ){
             Icon(
@@ -276,6 +281,14 @@ fun TransactionItem(transaction: Transaction){
     }
 }
 
+@Composable
+fun AppNavGraph(navController: NavHostController, modifier: Modifier) {
+    NavHost(navController = navController, startDestination = BottomNavItem.Home.route) {
+        composable(BottomNavItem.Home.route) {
+            DashBoard(navController = navController)
+        }
+    }
+}
 
 
 
