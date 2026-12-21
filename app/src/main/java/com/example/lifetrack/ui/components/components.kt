@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -55,32 +56,6 @@ import com.example.lifetrack.ui.theme.PrimaryText
 import com.example.lifetrack.ui.theme.SecondaryText
 import java.text.NumberFormat
 import java.util.Locale
-
-@Composable
-fun BottomItem(
-    label: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    selected: Boolean,
-    onClick: () -> Unit
-){
-    Column(
-        modifier = Modifier
-            .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ){
-        Icon(
-            icon,
-            contentDescription = label,
-            tint = if(selected) PrimaryGreen else SecondaryText
-        )
-        Text(
-            label,
-            color = if(selected) PrimaryGreen else SecondaryText,
-            fontSize = 10.sp
-        )
-    }
-}
 
 fun money(amount: Long): String {
     return "Ksh ${NumberFormat.getNumberInstance(Locale.US).format(amount)}"
@@ -207,7 +182,7 @@ fun OverviewCard(
 fun SectionHeader(
     title: String,
     action: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ){
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -252,7 +227,7 @@ fun TransactionItem(transaction: Transaction){
             )
         }
 
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(10.dp))
 
         Column(Modifier.weight(1f)){
             Text(
@@ -282,16 +257,71 @@ fun TransactionItem(transaction: Transaction){
 }
 
 @Composable
-fun AppNavGraph(navController: NavHostController, modifier: Modifier) {
-    NavHost(navController = navController, startDestination = BottomNavItem.Home.route) {
+fun AppNavGraph(navController: NavHostController, modifier: Modifier = Modifier) {
+    NavHost(navController = navController, startDestination = BottomNavItem.Home.route,modifier = modifier) {
         composable(BottomNavItem.Home.route) {
             DashBoard(navController = navController)
         }
     }
 }
 
+@Composable
+fun GoalCard(
+    state: DashboardUiState
+) {
+    val progress = if (state.goalTarget > 0) {
+        (state.goalSaved.toFloat() / state.goalTarget).coerceIn(0f, 1f)
+    } else 0f
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = CardColor
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp)
+        ) {
+            Text(
+                state.goalName,
+                color = PrimaryText,
+                fontWeight = FontWeight.Bold
+            )
 
+            Spacer(Modifier.height(8.dp))
 
+            Text(
+                "${money(state.goalSaved)}/${money(state.goalTarget)}",
+                color = SecondaryText,
+                fontSize = 13.sp
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(7.dp)
+                    .clip(CircleShape)
+                    .background(Color.DarkGray)
+            ){
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(progress)
+                        .fillMaxHeight()
+                        .background(PrimaryGreen)
+                )
+            }
+
+            Spacer(Modifier.height(8.dp))
+
+            Text(
+                "${(progress*100).toInt()}%completed",
+                color = PrimaryGreen,
+                fontSize = 12.sp
+            )
+        }
+    }
+}
 
 
 

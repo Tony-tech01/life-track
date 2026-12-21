@@ -25,7 +25,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lifetrack.ui.components.BalanceCard
+import com.example.lifetrack.ui.components.GoalCard
 import com.example.lifetrack.ui.components.OverviewCard
+import com.example.lifetrack.ui.components.SectionHeader
 import com.example.lifetrack.ui.components.TransactionItem
 import com.example.lifetrack.ui.components.money
 import com.example.lifetrack.ui.theme.Background
@@ -120,16 +122,28 @@ fun DashBoard(
                 }
             }
 
-//            item {
-//                SectionHeader(
-//                    "Recent Transactions",
-//                    action = "View all",
-//                    onClick = onTransactionsClick
-//                )
-//            }
+            item {
+                SectionHeader(
+                    "Recent Transactions",
+                    action = "View all",
+                    onClick = {  }
+                )
+            }
 
             items(uiState.transactions, key = {it.id}){transaction ->
                 TransactionItem(transaction)
+            }
+
+            item {
+                SectionHeader(
+                    "My target",
+                    action = "View all",
+                    onClick = {  }
+                )
+            }
+
+            item{
+                GoalCard(uiState)
             }
 
         }
