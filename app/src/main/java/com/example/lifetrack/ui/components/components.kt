@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DirectionsBus
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Visibility
@@ -25,9 +26,11 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -61,6 +64,32 @@ fun money(amount: Long): String {
     return "Ksh ${NumberFormat.getNumberInstance(Locale.US).format(amount)}"
 }
 
+@Composable
+fun TopBar(
+    title: String
+){
+    Row(
+        modifier = Modifier
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ){
+
+            Text(
+                title,
+                style = MaterialTheme.typography.titleLarge
+            )
+
+
+        IconButton(onClick = {}){
+            Icon(
+                Icons.Default.Notifications,
+                contentDescription = "Notifications",
+                tint = PrimaryText
+            )
+        }
+    }
+}
 @Composable
 fun BalanceCard(state: DashboardUiState){
     var visible by remember{ mutableStateOf(true) }
@@ -256,6 +285,7 @@ fun TransactionItem(transaction: Transaction){
     }
 }
 
+@ExperimentalMaterial3Api
 @Composable
 fun AppNavGraph(navController: NavHostController, modifier: Modifier = Modifier) {
     NavHost(navController = navController, startDestination = BottomNavItem.Home.route,modifier = modifier) {
