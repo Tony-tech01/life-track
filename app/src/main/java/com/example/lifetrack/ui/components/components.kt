@@ -1,6 +1,7 @@
 package com.example.lifetrack.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +34,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,16 +45,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.lifetrack.R
 import com.example.lifetrack.data.BottomNavItem
+import com.example.lifetrack.ui.screen.Goals.Goals
 import com.example.lifetrack.ui.screen.dashboard.DashBoard
 import com.example.lifetrack.ui.screen.dashboard.DashboardUiState
 import com.example.lifetrack.ui.screen.dashboard.Transaction
+import com.example.lifetrack.ui.screen.transaction.TransactionPage
 import com.example.lifetrack.ui.theme.CardColor
 import com.example.lifetrack.ui.theme.ExpenseRed
 import com.example.lifetrack.ui.theme.PrimaryGreen
@@ -64,31 +71,22 @@ fun money(amount: Long): String {
     return "Ksh ${NumberFormat.getNumberInstance(Locale.US).format(amount)}"
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TopBar(
-    title: String
-){
-    Row(
-        modifier = Modifier
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ){
+fun LifeTrackTopBar(){
+    TopAppBar(
 
-            Text(
-                title,
-                style = MaterialTheme.typography.titleLarge
+        title = {
+            Image(
+                painter = painterResource(R.drawable.lifetrack_logo_2__1_),
+                contentDescription = "Lifetrack",
+                modifier = Modifier.height(50.dp)
             )
-
-
-        IconButton(onClick = {}){
-            Icon(
-                Icons.Default.Notifications,
-                contentDescription = "Notifications",
-                tint = PrimaryText
-            )
-        }
-    }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.background
+        )
+    )
 }
 @Composable
 fun BalanceCard(state: DashboardUiState){
@@ -288,9 +286,26 @@ fun TransactionItem(transaction: Transaction){
 @ExperimentalMaterial3Api
 @Composable
 fun AppNavGraph(navController: NavHostController, modifier: Modifier = Modifier) {
-    NavHost(navController = navController, startDestination = BottomNavItem.Home.route,modifier = modifier) {
+    NavHost(navController = navController, startDestination = BottomNavItem.Goals.route,modifier = modifier) {
         composable(BottomNavItem.Home.route) {
-            DashBoard(navController = navController)
+            DashBoard(navController = navController, modifier = modifier)
+        }
+
+        composable(BottomNavItem.Transactions.route){
+            val uiState = remember { DashboardUiState() }
+            TransactionPage(
+                uiState = uiState,
+                navController = navController,
+                modifier = modifier,
+                transactions = uiState.transactions
+            )
+        }
+
+        composable(BottomNavItem.Goals.route){
+            Goals(
+                navController = navController,
+                modifier = modifier
+            )
         }
     }
 }

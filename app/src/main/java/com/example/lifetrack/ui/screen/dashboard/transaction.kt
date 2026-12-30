@@ -9,6 +9,7 @@ data class Transaction(
     val category: String,
     val amount: Long,
     val isIncome: Boolean,
+    val date: String
 )
 
 data class DashboardUiState(
@@ -22,13 +23,12 @@ data class DashboardUiState(
     val goalSaved: Long = 12000,
     val goalTarget: Long = 45000,
     val transactions: List<Transaction> = listOf(
-        Transaction(1, "M-Pesa received", "Income", 1000, true),
-        Transaction(2, "Lunch", "Food", 150, false),
-        Transaction(3, "Matatu transport", "Transport", 50, false)
+        Transaction(1, "M-Pesa received", "Income", 1000, true, "Today"),
+        Transaction(2, "Lunch", "Food", 150, false, "Today"),
+        Transaction(3, "Matatu transport", "Transport", 50, false, "Yesterday")
     )
 )
 
-private fun money(amount: Long): String {
-    return "Ksh ${NumberFormat.getNumberInstance(Locale.US).format(amount)}"
-}
+
+
 
