@@ -51,9 +51,6 @@ class MainActivity: ComponentActivity() {
                             DashboardBottomBar(
                                 navController = navController,
                                 currentDestination = currentDestination,
-                                onAddClick = {
-//                                    navController.navigate(BottomNavItem.Add.route)
-                                }
                             )
                         }
                     }

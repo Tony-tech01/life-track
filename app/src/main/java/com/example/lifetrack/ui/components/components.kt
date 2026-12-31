@@ -3,7 +3,6 @@ package com.example.lifetrack.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,7 +18,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DirectionsBus
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Visibility
@@ -54,7 +52,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.lifetrack.R
 import com.example.lifetrack.data.BottomNavItem
-import com.example.lifetrack.ui.screen.Goals.Goals
+import com.example.lifetrack.ui.screen.Goals.GoalScreen
 import com.example.lifetrack.ui.screen.dashboard.DashBoard
 import com.example.lifetrack.ui.screen.dashboard.DashboardUiState
 import com.example.lifetrack.ui.screen.dashboard.Transaction
@@ -302,7 +300,7 @@ fun AppNavGraph(navController: NavHostController, modifier: Modifier = Modifier)
         }
 
         composable(BottomNavItem.Goals.route){
-            Goals(
+            GoalScreen(
                 navController = navController,
                 modifier = modifier
             )
